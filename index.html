@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Исповедь Весперы — пространство поддержки</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #eef6ff;
+      --bg-mid: #f8fbff;
+      --bg-bottom: #ffffff;
+      --text-main: #253246;
+      --text-muted: #5f7089;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --accent-sky: #6ea8fe;
+      --warn-bg: rgba(255, 245, 235, 0.92);
+      --warn-border: #f3b578;
+      --warn-text: #7c3f11;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* --- Анимированные облака на фоне --- */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.85;
+      box-shadow: 0 20px 60px rgba(173, 206, 245, 0.35);
+      animation: floatCloud linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 340px;
+      height: 110px;
+      top: 8%;
+      left: -10%;
+      animation-duration: 55s;
+    }
+    .cloud-1::before { width: 150px; height: 150px; top: -65px; left: 50px; }
+    .cloud-1::after { width: 110px; height: 110px; top: -40px; right: 55px; }
+
+    .cloud-2 {
+      width: 420px;
+      height: 130px;
+      top: 32%;
+      right: -15%;
+      opacity: 0.75;
+      animation-duration: 70s;
+      animation-direction: reverse;
+    }
+    .cloud-2::before { width: 180px; height: 180px; top: -80px; left: 70px; }
+    .cloud-2::after { width: 130px; height: 130px; top: -50px; right: 70px; }
+
+    .cloud-3 {
+      width: 300px;
+      height: 95px;
+      bottom: 15%;
+      left: 5%;
+      opacity: 0.8;
+      animation-duration: 62s;
+    }
+    .cloud-3::before { width: 130px; height: 130px; top: -55px; left: 45px; }
+    .cloud-3::after { width: 100px; height: 100px; top: -35px; right: 45px; }
+
+    .cloud-4 {
+      width: 380px;
+      height: 120px;
+      top: 62%;
+      right: 10%;
+      opacity: 0.65;
+      animation-duration: 80s;
+    }
+    .cloud-4::before { width: 160px; height: 160px; top: -70px; left: 60px; }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(-60px); }
+      50% { transform: translateX(60px); }
+      100% { transform: translateX(-60px); }
+    }
+
+    /* --- Основной контейнер --- */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    /* --- Шапка --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #ffffff;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      box-shadow: 0 4px 20px rgba(137, 178, 228, 0.16);
+      margin-bottom: 24px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 20px 0 36px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 6vw, 56px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #1d2b3e;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    /* --- Неоновая белая кнопка в форме крыла --- */
+    .wing-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 18px;
+    }
+
+    .wing-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 310px;
+      height: 112px;
+      text-decoration: none;
+      color: #263954;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      cursor: pointer;
+    }
+
+    .wing-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter:
+        drop-shadow(0 0 8px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 30px rgba(145, 198, 255, 0.85));
+      transition: filter 0.3s ease;
+    }
+
+    .wing-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .wing-btn:hover svg {
+      filter:
+        drop-shadow(0 0 12px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 26px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 42px rgba(122, 184, 255, 1));
+    }
+
+    .wing-btn span {
+      position: relative;
+      z-index: 2;
+      padding-left: 16px;
+      padding-bottom: 4px;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 1);
+    }
+
+    .redirect-note {
+      font-size: 13px;
+      color: #7c8da6;
+    }
+
+    /* --- Цитата / Вступление --- */
+    .quote-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 30px;
+      margin: 24px 0 40px;
+      box-shadow: 0 12px 35px rgba(145, 182, 226, 0.14);
+      text-align: center;
+    }
+
+    .quote-box p {
+      font-size: 16px;
+      color: #364761;
+      font-style: italic;
+    }
+
+    /* --- 5 пунктов --- */
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 22px;
+      color: #1f2e42;
+    }
+
+    .points-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .point-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 25px rgba(145, 182, 226, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .point-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .point-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #4b83d1;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(124, 169, 228, 0.25);
+    }
+
+    .point-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* --- Выделенный 5-й пункт --- */
+    .point-card.highlighted {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      box-shadow: 0 12px 32px rgba(243, 181, 120, 0.28);
+      padding: 24px;
+    }
+
+    .point-card.highlighted .point-num {
+      background: #f59e42;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(245, 158, 66, 0.45);
+    }
+
+    .point-card.highlighted .point-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .important-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b85610;
+      background: rgba(245, 158, 66, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .point-card.highlighted .point-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--warn-text);
+    }
+
+    /* --- Блок безопасности --- */
+    .safety-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #e1ebf7;
+      border-radius: 20px;
+      padding: 20px 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .safety-box strong {
+      color: #2c3e56;
+    }
+
+    /* --- Подвал и ссылки проекта --- */
+    footer {
+      text-align: center;
+      border-top: 1px solid rgba(186, 208, 236, 0.45);
+      padding-top: 28px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .footer-links a {
+      color: #4678bf;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      border: 1px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(145, 182, 226, 0.14);
+      transition: background 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Облачный фон -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">☁️ Исповедь Весперы · пространство поддержки</div>
+      <h1>Здесь можно выдохнуть</h1>
+      <p class="subtitle">
+        Иногда важно не получить готовый ответ, а просто быть услышанным. Расскажи, что происходит — спокойно, бережно и без давления.
+      </p>
+
